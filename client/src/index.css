@@ -1,0 +1,132 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 自定义全局样式 */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'system-ui', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  background-color: #ffffff;
+  color: #000000;
+  overflow: hidden;
+}
+
+/* 简约线框风格 */
+.border-simple {
+  border: 1px solid #d0d0d0;
+}
+
+.border-simple:focus {
+  border: 2px solid #000000;
+  outline: none;
+}
+
+/* 自定义滚动条 */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d0d0d0;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a0a0a0;
+}
+
+/* 富文本编辑器样式 */
+.rich-editor {
+  border: 1px solid #d0d0d0;
+  border-radius: 4px;
+  padding: 12px;
+  min-height: 200px;
+  outline: none;
+}
+
+.rich-editor:focus {
+  border: 2px solid #000000;
+}
+
+.rich-editor-toolbar {
+  border-bottom: 1px solid #d0d0d0;
+  padding: 8px;
+  display: flex;
+  gap: 8px;
+}
+
+.rich-editor-toolbar button {
+  border: 1px solid #d0d0d0;
+  background: #ffffff;
+  padding: 4px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.rich-editor-toolbar button:hover {
+  background: #f0f0f0;
+}
+
+.rich-editor-toolbar button.active {
+  background: #e0e0e0;
+  border: 1px solid #000000;
+}
+
+/* 拖动分隔线样式 */
+.resizer {
+  width: 4px;
+  background-color: #d0d0d0;
+  cursor: col-resize;
+  position: relative;
+}
+
+.resizer:hover {
+  background-color: #a0a0a0;
+}
+
+.resizer::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 2px;
+  height: 20px;
+  background-color: #ffffff;
+  border-radius: 1px;
+}
+
+/* 加载动画 */
+.loading-spinner {
+  border: 2px solid #f3f3f3;
+  border-top: 2px solid #000000;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* 响应式断点 */
+@media (max-width: 768px) {
+  .mobile-hidden {
+    display: none;
+  }
+  
+  .mobile-full {
+    width: 100% !important;
+  }
+}
